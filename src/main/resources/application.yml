@@ -1,0 +1,63 @@
+# ============================================
+# Code Analyzer AI - Configurações da Aplicação
+# ============================================
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  application:
+    name: code-analyzer-ai
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      indent-output: true
+  mvc:
+    throw-exception-if-no-handler-found: true
+
+# ============================================
+# Configurações do Ollama (IA Local)
+# ============================================
+ollama:
+  base-url: http://localhost:11434
+  model: codellama
+  timeout:
+    connect: 10
+    read: 120
+  temperature: 0.3
+  max-tokens: 4096
+
+# ============================================
+# Configurações do Actuator (Monitoramento)
+# ============================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# ============================================
+# Configurações do Swagger/OpenAPI
+# ============================================
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+# ============================================
+# Logging
+# ============================================
+logging:
+  level:
+    com.codeanalyzer: DEBUG
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
